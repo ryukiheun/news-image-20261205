@@ -42,8 +42,12 @@ def main():
     if width > MAX_SIDE or height > MAX_SIDE:
         print("entry.png exceeds 1024x1024", file=sys.stderr)
         return 1
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    if not os.path.isdir(out_dir):
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    elif os.path.isdir("/output"):
+        out_dir = "/output"
+    else:
         out_dir = HERE
     dest = os.path.join(out_dir, "entry.png")
     if os.path.abspath(dest) != os.path.abspath(SOURCE):
